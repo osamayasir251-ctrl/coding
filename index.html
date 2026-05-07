@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LegacySphere — Explore History in a Digital Universe</title>
+  <!-- Fonts (allowed) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:opsz,wght@5..120,400;5..120,500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <style> </style>
+</head>
+<body>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <div class="search-bar">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search..." />
+        <div class="search-actions">
+          <span class="kbd">ESC</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span style="font-family: 'Cinzel', serif; font-size: 20px; color: var(--navy);">Menu</span>
+      <button class="icon-btn" id="closeDrawer" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+
+    <div class="nav-inner"> <a class="brand" href="#top" aria-label="LegacySphere Home">
+    <div class="brand-mark" aria-hidden="true">
+  <svg viewBox="0 0 120 120" fill="none">
+
+    <!-- Glow Filter Definition -->
+    <defs>
+      <filter id="brandGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+        <feMerge>
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Outer Ring -->
+    <circle 
+      cx="60" 
+      cy="60" 
+      r="54" 
+      stroke="var(--bright-teal)" 
+      stroke-width="2"
+      opacity="0.8"
+    />
+
+    <!-- Inner Ring -->
+    <circle 
+      cx="60" 
+      cy="60" 
+      r="46" 
+      stroke="var(--soft-beige)" 
+      stroke-width="1.5"
+      opacity="0.6"
+    />
+
+    <!-- LS Monogram -->
+    <text 
+      x="50%" 
+      y="52%" 
+      text-anchor="middle" 
+      dominant-baseline="middle"
+      font-family="Cinzel, serif"
+      font-size="40"
+      font-weight="700"
+      fill="var(--beige)"
+      letter-spacing="2"
+    >
+      LS
+    </text>
+
+  </svg>
+</div>
+        <div class="brand-text">
+          <div class="name">LegacySphere</div>
+          <div class="tag">Explore History in a Digital Universe</div>
+        </div>
+      </a>
+      <nav class="nav-center" aria-label="Primary">
+ 
+        <div class="menu"> <a href="#home">Home</a> <a href="#about">About</a>  </div>
+      </nav>
+      <div class="nav-right">  <button class="icon-btn" id="openDrawer" aria-label="Open menu"> <!-- hamburger --> <svg
+            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg> </button> </div>
+    </div>
+  </header>
+   <!-- HERO   slider-->
+ <main id="top">
+
+<section id="home" class="hero" aria-label="Hero">
+
+  <div class="hero-bg" style="background-image:url('assets/images/banner.jpg')"></div>
+
+  <div class="hero-content">
+    <h1>LegacySphere</h1>
+    <p>Your support is vital and helps the Museum to share the collection with the world.</p>
+  </div>
+
+  <div class="hero-right">
+    <div class="play">
+
+      <svg width="240" height="240" viewBox="0 0 240 240">
+        <defs>
+          <path id="circlePath"
+            d="M120,120 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0"/>
+        </defs>
+
+        <g class="ring">
+          <text font-family="Cinzel"
+                font-size="14"
+                textLength="850"
+                lengthAdjust="spacing"
+                letter-spacing="5"
+                fill="#ffffff"
+                font-weight="500">
+
+            <textPath href="#circlePath" startOffset="50%" text-anchor="middle">
+              DISCOVER MORE • DISCOVER MORE • DISCOVER MORE •
+            </textPath>
+
+          </text>
+        </g>
+      </svg>
+
+      <button class="enter-btn" id="enterMuseum">
+ENTER MUSEUM
+</button>
+
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<section id="about" class="about-section">
+
+  <div class="about-container">
+
+    <div class="about-left">
+      <h2>About LegacySphere</h2>
+
+      <p>
+        LegacySphere is a digital gateway to human history.  
+        Our museum experience blends ancient artifacts, immersive storytelling,
+        and modern technology to bring the past into the present.
+      </p>
+
+      <p>
+        From forgotten civilizations to timeless masterpieces,
+        LegacySphere allows visitors to explore culture,
+        knowledge, and discovery inside a beautifully crafted digital universe.
+      </p>
+
+<button class="about-btn" onclick="showRoomSelection()">Explore Collections</button>
+    </div>
+
+    <div class="about-right">
+
+      <div class="about-card">
+        <h3>Ancient Artifacts</h3>
+        <p>Discover rare objects and relics preserved through centuries of history.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>Digital Experience</h3>
+        <p>An immersive museum environment designed for modern exploration.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>Global Culture</h3>
+        <p>Explore civilizations and traditions from across the world.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <script>
+/* Close when clicking outside */
+
+searchOverlay.addEventListener("click", (e) => {
+  if (e.target === searchOverlay) {
+    searchOverlay.classList.remove("active");
+  }
+});
+
+/* Close using ESC */
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    searchOverlay.classList.remove("active");
+  }
+});
+/* ===== SITE SEARCH ===== */
+
+searchInput.addEventListener("keydown", function(e){
+
+  if(e.key === "Enter"){
+
+    const query = searchInput.value.toLowerCase();
+
+    if(query.includes("home")){
+      document.getElementById("home").scrollIntoView({
+        behavior:"smooth"
+      });
+      searchOverlay.classList.remove("active");
+    }
+
+    else if(query.includes("about")){
+      document.getElementById("about").scrollIntoView({
+        behavior:"smooth"
+      });
+      searchOverlay.classList.remove("active");
+    }
+
+  }
+
+});
+    /* ===== ENTER MUSEUM Navigation ===== */
+
+document.getElementById("enterMuseum").addEventListener("click", function () {
+
+  const aboutSection = document.getElementById("about");
+  const offset = 80; // navbar height
+
+  window.scrollTo({
+    top: aboutSection.offsetTop - offset,
+    behavior: "smooth"
+  });
+
+});
+
+//* ===== Active Navbar Logic ===== */
+
+const heroSection = document.querySelector(".hero");
+const aboutSection = document.getElementById("about");
+const navLinks = document.querySelectorAll(".menu a");
+
+window.addEventListener("scroll", () => {
+
+  let current = "home";
+
+  if (window.scrollY >= aboutSection.offsetTop - 120) {
+    current = "about";
+  }
+
+  navLinks.forEach(link => {
+    link.classList.remove("active");
+
+    if (link.getAttribute("href") === `#${current}`) {
+      link.classList.add("active");
+    }
+  });
+
+});
+/* ===== Navbar blur on scroll ===== */
+const nav = document.getElementById('nav');
+
+const onScroll = () => {
+  if (window.scrollY > 10) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+};
+
+window.addEventListener('scroll', onScroll);
+onScroll();
+
+
+/* ===== Mobile drawer ===== */
+const drawer = document.getElementById('drawer');
+const backdrop = document.getElementById('backdrop');
+const openDrawer = document.getElementById('openDrawer');
+const closeDrawer = document.getElementById('closeDrawer');
+
+function setDrawer(open) {
+  drawer.classList.toggle('open', open);
+  drawer.setAttribute('aria-hidden', String(!open));
+  backdrop.classList.toggle('show', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+openDrawer.addEventListener('click', () => setDrawer(true));
+closeDrawer.addEventListener('click', () => setDrawer(false));
+backdrop.addEventListener('click', () => setDrawer(false));
+
+drawer.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => setDrawer(false))
+);
+
+/* ===== Split Text Into Words ===== */
+
+function splitText(){
+  document.querySelectorAll('.hero-content h1, .hero-content p')
+    .forEach(el=>{
+      const words = el.innerText.split(" ");
+      el.innerHTML = words
+        .map(word => `<span>${word}&nbsp;</span>`)
+        .join("");
+    });
+}
+
+splitText();
+/* ===== Reveal on scroll ===== */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(ent => {
+    if (ent.isIntersecting) {
+      ent.target.classList.add('in');
+      io.unobserve(ent.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== Room Selection Function ===== */
+function showRoomSelection() {
+    const modal = document.createElement('div');
+    modal.id = 'roomModal';
+    modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);display:flex;justify-content:center;align-items:center;z-index:10000;opacity:0;transition:opacity 0.3s ease;';
+    modal.innerHTML = '<div style="background:linear-gradient(135deg,#0b1d2a,#07141d);padding:40px;border-radius:20px;border:1px solid #1f7a8c;text-align:center;max-width:500px;width:90%;transform:scale(0.9);transition:transform 0.3s ease;"><h2 style="color:#1f7a8c;font-family:Cinzel,serif;margin-bottom:10px;font-size:28px;">Choose Your Room</h2><p style="color:#e8dcc5;margin-bottom:30px;font-family:Poppins,sans-serif;">Select a room to explore</p><div style="display:flex;flex-direction:column;gap:15px;"><a href="ancient.html" style="display:block;padding:15px 30px;background:linear-gradient(135deg,#0f4c5c,#1f7a8c);color:#f3e9d2;text-decoration:none;border-radius:10px;font-family:Cinzel,serif;font-size:18px;transition:all 0.3s ease;border:1px solid rgba(31,122,140,0.3);">🏛️ Ancient History Room</a><a href="cultural.html" style="display:block;padding:15px 30px;background:linear-gradient(135deg,#0f4c5c,#1f7a8c);color:#f3e9d2;text-decoration:none;border-radius:10px;font-family:Cinzel,serif;font-size:18px;transition:all 0.3s ease;border:1px solid rgba(31,122,140,0.3);">🎭 Cultural Heritage Room</a><a href="room.html" style="display:block;padding:15px 30px;background:linear-gradient(135deg,#0f4c5c,#1f7a8c);color:#f3e9d2;text-decoration:none;border-radius:10px;font-family:Cinzel,serif;font-size:18px;transition:all 0.3s ease;border:1px solid rgba(31,122,140,0.3);">📦 Artifact Collection</a></div><button onclick="closeRoomModal()" style="margin-top:25px;padding:10px 25px;background:transparent;border:1px solid #1f7a8c;color:#1f7a8c;border-radius:8px;cursor:pointer;font-family:Poppins,sans-serif;">Close</button></div>';
+    document.body.appendChild(modal);
+    setTimeout(() => { modal.style.opacity = '1'; modal.querySelector('div').style.transform = 'scale(1)'; }, 10);
+    window.closeRoomModal = function() { modal.style.opacity = '0'; setTimeout(() => { modal.remove(); }, 300); };
+    modal.addEventListener('click', function(e) { if (e.target === modal) { closeRoomModal(); } });
+}
+</script>
+</body>
+
+</html>

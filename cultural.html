@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Heritage Room</title>
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@300;400&display=swap');
+
+    :root {
+        /* Slightly Dark Teal & Sky Blue Theme */
+        --deep-bg: #0a1921;
+        --card-bg: #112631;
+        --bright-sky: #71c5ee;
+        --soft-sky: #e0f2f7;
+        --glass-border: rgba(113, 197, 238, 0.15);
+        --teal: #0f4c5c;
+        --bright-teal: #1f7a8c;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        /* background: var(--bright-teal); */
+   background: linear-gradient(180deg, var(--teal), var(--bright-teal));
+        font-family: 'Cinzel', serif;
+        color: var(--soft-sky);
+        overflow-x: hidden;
+    }
+
+    /* CULTURAL ROOM */
+
+    .cultural-room {
+        min-height: 100vh;
+        position: relative;
+        padding: 60px 0;
+    }
+
+    /* BANNER SECTION  */
+    .cultural-banner {
+        position: relative;
+        width: 100%;
+        height: 550px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .banner-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 550px;
+        object-fit: cover;
+        filter: brightness(50%) contrast(110%) saturate(110%);
+        z-index: 1;
+    }
+
+    /* Overlay */
+    .banner-overlay {
+        position: absolute;
+        width: 100%;
+        height: 550px;
+        background: linear-gradient(to bottom,
+                rgba(7, 20, 29, 0.6),
+                rgba(11, 29, 42, 0.4));
+        z-index: 2;
+    }
+
+    .banner-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        max-width: 800px;
+        padding: 20px;
+    }
+
+    .banner-content h1 {
+        font-size: 3.5rem;
+        letter-spacing: 4px;
+        color: var(--bright-sky);
+    }
+
+    .banner-content p {
+        font-size: 1.2rem;
+        font-family: 'Cinzel', serif;
+        color: var(--soft-beige);
+    }
+
+    /* --- CARDS CONTAINER --- */
+    .cards-container {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        max-width: 1100px;
+        margin: 50px auto;
+        padding: 30px 50px;
+    }
+
+    /* THE SPLIT CARD */
+    .cultural-card {
+        display: flex;
+        width: 90%;
+        height: 60vh;
+         background: linear-gradient(180deg, var(--card-bg), var(--teal));
+        border: 1px solid var(--glass-border);
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+
+        /* Animation Initial State */
+        opacity: 0;
+        transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* Slide from Left (Odd cards) */
+    .cultural-card:nth-child(odd) {
+        transform: translateX(-100px);
+    }
+
+    /* Slide from Right (Even cards) */
+    .cultural-card:nth-child(even) {
+        flex-direction: row-reverse;
+        transform: translateX(100px);
+    }
+
+    /* ANIMATION SHOW CLASS */
+    .cultural-card.show {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .cultural-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(15, 76, 92, 0.6);
+        border: 1px solid var(--bright-teal);
+    }
+
+    /* IMAGE SIDE */
+    .cultural-card img {
+        flex: 1;
+        min-width: 300px;
+        max-width: 50%;
+        overflow: hidden;
+        background: #000;
+        transition: 0.8s ease;
+    }
+
+    .cultural-card:hover img {
+        filter: brightness(100%);
+        transform: scale(1.05);
+    }
+
+    /* TEXT SIDE */
+    .card-text-box {
+        flex: 1;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .card-text-box h2 {
+        color: var(--bright-sky);
+        margin-bottom: 12px;
+        letter-spacing: 2px;
+    }
+
+    .card-text-box p {
+        color: var(--soft-beige);
+        line-height: 1.8;
+        font-size: 1.05rem;
+        opacity: 0.95;
+    }
+
+    /* PREMIUM BUTTON */
+
+    .read-more {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 12px 28px;
+        background: linear-gradient(135deg, var(--teal), var(--bright-teal));
+        color: var(--beige);
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        transition: all 0.35s ease;
+        border: 1px solid rgba(31, 122, 140, 0.3);
+        width: fit-content;
+    }
+
+    .read-more:hover {
+        background: var(--bright-teal);
+        box-shadow: 0 8px 20px rgba(31, 122, 140, 0.6);
+        transform: translateY(-3px);
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+
+        .cultural-card,
+        .cultural-card:nth-child(even) {
+            flex-direction: column;
+            transform: translateY(50px) !important;
+        }
+
+        .cultural-card img {
+            width: 100%;
+            height: 250px;
+        }
+    }
+</style>
+
+<body>
+
+  <!-- Navigation -->
+  <nav style="position:fixed;top:0;left:0;width:100%;background:linear-gradient(180deg,rgba(11,29,42,0.95),rgba(11,29,42,0.8));padding:15px 30px;display:flex;justify-content:space-between;align-items:center;z-index:1000;backdrop-filter:blur(10px);border-bottom:1px solid rgba(31,122,140,0.3);">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#f3e9d2;font-family:Cinzel,serif;font-size:18px;">
+        <span style="font-size:24px;">🏠</span> Home
+    </a>
+    <span style="color:#1f7a8c;font-family:Cinzel,serif;font-size:16px;">Cultural Heritage Room</span>
+    <a href="javascript:history.back()" style="text-decoration:none;color:#f3e9d2;font-family:Cinzel,serif;font-size:16px;padding:8px 20px;border:1px solid #1f7a8c;border-radius:6px;transition:all 0.3s;">← Back</a>
+  </nav>
+
+    <div class="cultural-room">
+
+        <div class="cultural-banner">
+            <video autoplay muted loop playsinline class="banner-video">
+<source src="assets/images/culture.mp4" type="video/mp4">
+            </video>
+
+            <div class="banner-overlay"></div>
+
+            <div class="banner-content">
+                <h1>Cultural Heritage Room</h1>
+                <p> Step into a world of tradition and celebration. Discover clothing,
+                    architecture, and festivals that define cultural identity across time.</p>
+            </div>
+        </div>
+
+        <div class="cards-container">
+            <div class="cultural-card slide-in">
+<img src="assets/images/clothing.jpg" alt="Clothing">
+                <div class="card-text-box">
+                    <h2>Traditional Clothing</h2>
+                    <p>Garments that reflect identity and centuries of cultural pride.</p>
+                    <button class="read-more" onclick="showArtifactDetails('Silk Hanfu Robe','Ancient Era','China','Traditional clothing representing centuries of textile mastery. The Hanfu is a symbol of Chinese civilization with a history of over 3,000 years.','assets/images/clothing.jpg')">Read More ➜</button>
+                </div>
+            </div>
+
+            <div class="cultural-card slide-in">
+<img src="assets/images/architecture.jpg" alt="Architecture">
+                <div class="card-text-box">
+                    <h2>Architecture</h2>
+                    <p>Timeless structures shaped by tradition and artistic mastery.</p>
+                    <button class="read-more" onclick="showArtifactDetails('Gothic Cathedral Model','1250','Europe','A miniature showing the intricate stone-carving and stained glass of the era. Gothic architecture is known for its pointed arches, ribbed vaults, and flying buttresses.','assets/images/architecture.jpg')">Read More ➜</button>
+                </div>
+            </div>
+
+            <div class="cultural-card slide-in">
+<img src="assets/images/festival.jpg" alt="Festival">
+                <div class="card-text-box">
+                    <h2>Cultural Festivals</h2>
+                    <p>Experience vibrant celebrations filled with music and rituals.</p>
+                    <button class="read-more" onclick="showArtifactDetails('Festival Mask','Various','Global Heritage','Artifacts used in traditional cultural celebrations and dances. These masks represent spirits, ancestors, and mythological beings.','assets/images/festival.jpg')">Read More ➜</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const cards = document.querySelectorAll(".slide-in");
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => observer.observe(card));
+
+        /* ===== Show Artifact Details Modal ===== */
+        function showArtifactDetails(name, year, origin, description, image) {
+            const modal = document.createElement('div');
+            modal.id = 'artifactModal';
+            modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:flex;justify-content:center;align-items:center;z-index:10000;opacity:0;transition:opacity 0.3s ease;';
+            modal.innerHTML = '<div style="background:linear-gradient(135deg,#0b1d2a,#07141d);padding:40px;border-radius:20px;border:1px solid #1f7a8c;max-width:600px;width:90%;transform:scale(0.9);transition:transform 0.3s ease;display:flex;flex-direction:column;gap:20px;"><div style="position:relative;"><img src="' + image + '" alt="' + name + '" style="width:100%;height:250px;object-fit:cover;border-radius:10px;"><button onclick="closeArtifactModal()" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.5);border:none;color:#fff;font-size:24px;cursor:pointer;width:36px;height:36px;border-radius:50%;">&times;</button></div><h2 style="color:#1f7a8c;font-family:Cinzel,serif;margin:0;font-size:28px;">' + name + '</h2><div style="display:flex;gap:20px;color:#e8dcc5;font-family:Poppins,sans-serif;"><span><strong>Year:</strong> ' + year + '</span><span><strong>Origin:</strong> ' + origin + '</span></div><p style="color:#e8dcc5;font-family:Poppins,sans-serif;line-height:1.6;margin:0;">' + description + '</p><button onclick="closeArtifactModal()" style="padding:12px 30px;background:linear-gradient(135deg,#0f4c5c,#1f7a8c);border:none;color:#f3e9d2;border-radius:8px;cursor:pointer;font-family:Cinzel,serif;font-size:16px;margin-top:10px;">Close</button></div>';
+            document.body.appendChild(modal);
+            setTimeout(() => { modal.style.opacity = '1'; modal.querySelector('div').style.transform = 'scale(1)'; }, 10);
+            window.closeArtifactModal = function() { modal.style.opacity = '0'; setTimeout(() => { modal.remove(); }, 300); };
+            modal.addEventListener('click', function(e) { if (e.target === modal) { closeArtifactModal(); } });
+        }
+    </script>
+</body>
